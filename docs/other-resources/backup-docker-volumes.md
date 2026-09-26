@@ -82,6 +82,10 @@ docker run --rm -v yaffa_db:/yaffa_db -v ~/yaffa-backups:/backup alpine tar czf 
 
 Similarly, back up the `yaffa_storage` volume which contains your uploaded files and documents.
 
+:::caution The storage volume also holds your application key
+Since YAFFA 4.0, if you did not set an `APP_KEY` yourself, the container generates one on first start and keeps it in this volume (`storage/app/.app_key`). The key protects sessions and encrypted data, such as two-factor authentication secrets. A backup of the database without this volume cannot be fully used: if the key is lost, encrypted data cannot be read anymore. Always back up the storage volume together with the database.
+:::
+
 ```bash
 docker run --rm -v yaffa_storage:/yaffa_storage -v ~/yaffa-backups:/backup alpine tar czf /backup/yaffa_storage_backup_$(date +%Y%m%d_%H%M%S).tar.gz -C / yaffa_storage
 ```

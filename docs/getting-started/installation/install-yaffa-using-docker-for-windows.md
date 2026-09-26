@@ -69,14 +69,22 @@ nano .env
 
 Once you are done with all changes, save the file and exit the editor.
 
-You also need change the application key, either manually by editing the `.env` file, or by running the following command in the terminal. This will fill in the `APP_KEY` value in the `.env` file, or overwrite it if it already exists.
-(It assumes, that you are in the `yaffa-docker` directory, and you have OpenSSL installed, which should be the case by default on most Linux/macOS systems.)
+### Application key
+
+You do not need to set `APP_KEY`. Leave it empty, and on the first start the container generates a key and keeps it in the `yaffa_storage` volume (`storage/app/.app_key`), so restarts and container re-creation keep using the same key. If you already have an `APP_KEY` in your `.env`, it is used as is.
+
+:::note Running YAFFA 3.x?
+
+Before 4.0, the application key had to be generated manually. When installing a 3.x release, fill in `APP_KEY` yourself, for example with the following command. It assumes that you are in the `yaffa-docker` directory, and you have OpenSSL installed.
 
 ```bash
 grep -q '^APP_KEY=' .env && \
   sed -i 's|^APP_KEY=.*|APP_KEY=base64:'"$(openssl rand -base64 32)"'|' .env || \
   echo "APP_KEY=base64:$(openssl rand -base64 32)" >> .env
 ```
+
+:::
+
 
 ## 5. Start YAFFA
 
@@ -99,6 +107,9 @@ During the launch of the containers, Docker will also take care of migrating the
 YAFFA keeps its logs, cache, sessions, and (in the future) uploaded files under `/var/www/html/storage` inside the container. The provided `docker-compose.yml` mounts this path as a **named volume** (`yaffa_storage`), which Docker automatically populates from the image — including the required subdirectories and their permissions — on the first run.
 
 Do **not** replace this named volume with a host bind mount (for example `./storage:/var/www/html/storage`) unless you are prepared to manage it yourself. An empty host directory shadows the `storage/framework/{sessions,cache,views}` and `storage/logs` folders that ship inside the image, which leads to errors such as *"There is no existing directory at /var/www/html/storage/logs"* or *"Failed to open stream: No such file or directory"*. If you must use a bind mount, create those subdirectories and set the correct ownership before starting the containers.
+
+The `yaffa_storage` volume also holds the application key that YAFFA generates on first start (`storage/app/.app_key`, see [the application key](#application-key) note in the configuration step). That key protects sessions and encrypted data, such as two-factor authentication secrets. Include this volume in your [backups](../../other-resources/backup-docker-volumes.md), and never delete it without keeping a copy of the key.
+
 
 :::
 

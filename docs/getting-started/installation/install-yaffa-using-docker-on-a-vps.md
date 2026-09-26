@@ -116,7 +116,7 @@ curl -o Caddyfile https://raw.githubusercontent.com/kantorge/yaffa/refs/heads/ma
 
 :::tip Using a different reverse proxy?
 
-This guide uses the optional Caddy service from the Docker Compose setup. If you'd rather put YAFFA behind your own reverse proxy (Nginx Proxy Manager, Traefik, nginx, Apache, a cloud load balancer, etc.), see [Running YAFFA behind a custom reverse proxy](reverse-proxy-https.md) to avoid mixed-content errors.
+This guide uses the optional Caddy service from the Docker Compose setup, which is enabled with the `https` Compose profile. If you'd rather put YAFFA behind your own reverse proxy (Nginx Proxy Manager, Traefik, nginx, Apache, a cloud load balancer, etc.), see [Running YAFFA behind a custom reverse proxy](reverse-proxy-https.md) to avoid mixed-content errors.
 
 :::
 
@@ -143,12 +143,20 @@ SANCTUM_STATEFUL_DOMAINS=yaffa.example.com:8400
 SESSION_DOMAIN=yaffa.example.com
 
 TRUSTED_PROXIES=*
+
+# Only Caddy publishes ports on the host, see the "Ports" section below
+APP_PORT=127.0.0.1:
 ```
 
 Once you are done with all changes, save the file and exit the editor.
 
-You also need change the application key, either manually by editing the `.env` file, or by running the following command in the terminal. This will fill in the `APP_KEY` value in the `.env` file, or overwrite it if it already exists.
-(It assumes, that you are in the `yaffa` directory, and you have OpenSSL installed, which should be the case by default on most Linux/macOS systems.)
+#### Application key
+
+You do not need to set `APP_KEY`. Leave it empty, and on the first start the container generates a key and keeps it in the `yaffa_storage` volume (`storage/app/.app_key`), so restarts and container re-creation keep using the same key. If you already have an `APP_KEY` in your `.env`, it is used as is.
+
+:::note Running YAFFA 3.x?
+
+Before 4.0, the application key had to be generated manually. When installing a 3.x release, fill in `APP_KEY` yourself, for example with the following command. It assumes that you are in the `yaffa` directory, and you have OpenSSL installed.
 
 ```bash
 grep -q '^APP_KEY=' .env && \
@@ -156,24 +164,20 @@ grep -q '^APP_KEY=' .env && \
   echo "APP_KEY=base64:$(openssl rand -base64 32)" >> .env
 ```
 
-import DockerComposePortUpdated from '/img/docker-vps-installation/10-docker-compose-port.png';
+:::
 
-<img src={DockerComposePortUpdated} alt="Screenshot of the docker-compose.yml file updated with the port settings" className="zoomable img-25 img-float-right" /> Given that we use a custom port for the application, we also need to update the `docker-compose.yml` file to expose the port to the host. Open the file in your text editor.
+
+#### Ports
+
+In the Docker Compose file, Caddy is a separate service that only starts with the `https` profile. By default, the `app` service publishes port 80 on the host, which would conflict with Caddy. That is why we set `APP_PORT=127.0.0.1:` in the `.env` file above: the trailing colon means that the application is not published on the host at all, and can only be reached through Caddy, which handles the HTTPS traffic and forwards it to the application.
+
+Given that we use a custom port for the application, we also need to update the `docker-compose.yml` file to expose that port to the host. Open the file in your text editor.
 
 ```bash
 nano docker-compose.yml
 ```
 
-Find the `ports` section of the `app` service and update it to use port 80, without exposing it externally. Caddy will handle the HTTPS traffic and forward it to the application.
-
-```yaml
-services:
-  app:
-    ports:
-      - "80"
-```
-
-Similarly, update the `ports` section of the `caddy` service to expose the custom port 8400 to the host.
+Find the `ports` section of the `caddy` service, and replace it to expose the custom port 8400 instead of the default ports 80 and 443.
 
 ```yaml
   caddy:
@@ -197,10 +201,10 @@ yaffa.example.com:8400 {
 
 ## 4. Start YAFFA
 
-At this point, you can start YAFFA using Docker Compose.
+At this point, you can start YAFFA using Docker Compose. As Caddy is part of the `https` profile, make sure to enable it.
 
 ```bash
-docker compose up -d
+docker compose --profile https up -d
 ```
 
 Once the images are pulled and the containers are created, you can access YAFFA using the subdomain and port you have configured.
@@ -215,6 +219,9 @@ import YaffaRunningInBrowser from '/img/docker-vps-installation/11-yaffa-login.p
 YAFFA keeps its logs, cache, sessions, and (in the future) uploaded files under `/var/www/html/storage` inside the container. The provided `docker-compose.yml` mounts this path as a **named volume** (`yaffa_storage`), which Docker automatically populates from the image — including the required subdirectories and their permissions — on the first run.
 
 Do **not** replace this named volume with a host bind mount (for example `./storage:/var/www/html/storage`) unless you are prepared to manage it yourself. An empty host directory shadows the `storage/framework/{sessions,cache,views}` and `storage/logs` folders that ship inside the image, which leads to errors such as *"There is no existing directory at /var/www/html/storage/logs"* or *"Failed to open stream: No such file or directory"*. If you must use a bind mount, create those subdirectories and set the correct ownership before starting the containers.
+
+The `yaffa_storage` volume also holds the application key that YAFFA generates on first start (`storage/app/.app_key`, see [the application key](#application-key) note in the configuration step). That key protects sessions and encrypted data, such as two-factor authentication secrets. Include this volume in your [backups](../../other-resources/backup-docker-volumes.md), and never delete it without keeping a copy of the key.
+
 
 :::
 

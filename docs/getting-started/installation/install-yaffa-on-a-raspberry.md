@@ -41,7 +41,7 @@ import Step2RepositoryCloned from '/img/raspberry-pi-yaffa/2-repository-cloned.p
 
 YAFFA stores its data in a MySQL database. This includes various assets like accounts, payees, categories, and also the transactions you record. You need to create a new database and a user with the necessary permissions to access it.
 
-* Open your MySQL client, and log in as the root user. You can use the following command:
+- Open your MySQL client, and log in as the root user. You can use the following command:
 
 ```bash
 sudo mysql -u root -p
@@ -74,19 +74,19 @@ exit
 
 Before you can start using YAFFA, you need to install the necessary packages. This includes Composer, which is a dependency manager for PHP, and Node.js with npm, which are required to build YAFFA's frontend assets. At this point we assume that you have Composer installed and that Node.js and npm are available on the Raspberry Pi.
 
-* Install the necessary PHP packages:
+- Install the necessary PHP packages:
 
 ```bash
 composer install --no-dev --no-scripts
 ```
 
-* Install the frontend dependencies:
+- Install the frontend dependencies:
 
 ```bash
 npm install
 ```
 
-* Build the production frontend assets with Vite:
+- Build the production frontend assets with Vite:
 
 ```bash
 npm run build
@@ -102,13 +102,13 @@ import Step5ComposerPackagesInstalled from '/img/raspberry-pi-yaffa/5-composer-p
 
 As any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings. This guide covers the base configuration, but you can find more advanced settings in the `.env` file. Some of these are also covered in the [Advanced settings](../advanced-settings/index.md) guide.
 
-* The settings of YAFFA will be stored in a `.env` file. While still in your YAFFA folder and your terminal, make a copy of the sample `.env` file:
+- The settings of YAFFA will be stored in a `.env` file. While still in your YAFFA folder and your terminal, make a copy of the sample `.env` file:
 
 ```bash
 cp .env.example .env
 ```
 
-* One important setting is the application key. It can be edited in the newly created `.env` file directly, or it can be created by running the following command:
+- One important setting is the application key. It can be edited in the newly created `.env` file directly, or it can be created by running the following command:
 
 ```bash
 php artisan key:generate
@@ -124,8 +124,15 @@ At this point, you can open the `.env` file in your favorite text editor and adj
 nano .env
 ```
 
-* Set the database connection parameters according to the values you have used to create the MySQL user and database. Use the `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` settings accordingly.
-* Review the APP_URL, if you would like to use something else than the IP address of the Raspberry Pi to access YAFFA from your browser.
+- Set the database connection parameters according to the values you have used to create the MySQL user and database. Use the `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` settings accordingly.
+- Review the APP_URL, if you would like to use something else than the IP address of the Raspberry Pi to access YAFFA from your browser.
+- The sample `.env` file is prepared for the Docker setup, where Redis stores the cache, the sessions, and the job queue. Redis is optional, and you don't need it on a Raspberry Pi. Change these three settings to use the file system and the database instead (see [advanced configuration](../advanced-settings/configuration.md#cache-queue-and-session-drivers) for details):
+
+```env
+CACHE_STORE=file
+QUEUE_CONNECTION=database
+SESSION_DRIVER=file
+```
 
 import Step7EnvFileUpdated from '/img/raspberry-pi-yaffa/7-env-file-updated.png';
 
@@ -158,7 +165,7 @@ sudo chmod -R 775 storage bootstrap/cache
 
 YAFFA is a web application, so you need to configure your web server to serve the application. In this guide, we will use Nginx as the web server. You might have this configuration in place if you followed our guide on how to set up a LEMP stack on a Raspberry Pi. You still need to make some adjustments to the configuration to serve YAFFA.
 
-* Create a new server block for YAFFA:
+- Create a new server block for YAFFA:
 
 ```bash
 sudo nano /etc/nginx/sites-available/yaffa
@@ -180,7 +187,7 @@ server {
 
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;
     }
@@ -231,8 +238,8 @@ On a Raspberry Pi, configure it using the following steps.
 
 Run the cron job as the same user that owns and runs your YAFFA files and PHP process (commonly `www-data` or your deployment user).
 
-* If your app files are owned by `www-data`, use that user for the cron entry
-* If your app is managed by a dedicated user, use that user consistently
+- If your app files are owned by `www-data`, use that user for the cron entry
+- If your app is managed by a dedicated user, use that user consistently
 
 #### Step 2: Open crontab
 
@@ -258,8 +265,8 @@ Add this line and adjust paths as needed:
 
 Notes:
 
-* Replace `/var/www/yaffa` with your YAFFA installation path
-* Use the absolute PHP binary path (`which php` can help you find it)
+- Replace `/var/www/yaffa` with your YAFFA installation path
+- Use the absolute PHP binary path (`which php` can help you find it)
 
 #### Step 4: Save and verify cron
 
@@ -345,18 +352,19 @@ php artisan queue:restart
 
 #### Important considerations
 
-* **Cron and queue are both required:** Scheduler-driven queued jobs need both the cron scheduler and at least one running queue worker.
-* **Use absolute paths:** In cron and systemd, always use absolute paths for both the project directory and the PHP executable.
-* **Permissions matter:** The cron user and queue worker user must be able to read the project and write to `storage` and `bootstrap/cache`.
+- **Cron and queue are both required:** Scheduler-driven queued jobs need both the cron scheduler and at least one running queue worker.
+- **Use absolute paths:** In cron and systemd, always use absolute paths for both the project directory and the PHP executable.
+- **Permissions matter:** The cron user and queue worker user must be able to read the project and write to `storage` and `bootstrap/cache`.
 
 :::info
 
 If scheduled or queued jobs are not executing, verify the following:
-* Cron entry exists for the correct user
-* `yaffa-queue-worker` service is active
-* PHP binary path is correct in both cron and systemd
-* File permissions allow writing to `storage` and `bootstrap/cache`
-* `QUEUE_CONNECTION` is configured as expected in your `.env` file
+
+- Cron entry exists for the correct user
+- `yaffa-queue-worker` service is active
+- PHP binary path is correct in both cron and systemd
+- File permissions allow writing to `storage` and `bootstrap/cache`
+- `QUEUE_CONNECTION` is configured as expected in your `.env` file
 
 :::
 

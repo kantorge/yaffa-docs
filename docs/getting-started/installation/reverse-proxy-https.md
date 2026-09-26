@@ -11,7 +11,7 @@ If you terminate HTTPS at your own reverse proxy — Nginx Proxy Manager, Traefi
 
 :::tip
 
-The Docker Compose setup includes an optional Caddy service (commented out by default) that can handle HTTPS for you. If you enable it and follow its setup steps, you generally don't need this guide. This page is for administrators terminating HTTPS at their own, separately managed proxy.
+The Docker Compose setup includes an optional Caddy service that can handle HTTPS for you. It is part of the `https` Compose profile, so it only starts with `docker compose --profile https up -d`, and you also need to set `APP_PORT` in your `.env` so that Caddy is the only service publishing ports 80 and 443. If you enable it and follow its setup steps, you generally don't need this guide. This page is for administrators terminating HTTPS at their own, separately managed proxy.
 
 :::
 

@@ -32,6 +32,10 @@ When restoring a backup, you are replacing the current contents of your Docker v
 **Always ensure you have a current backup before starting restoration!**
 :::
 
+:::note Restore the storage volume together with the database
+If your instance uses the automatically generated application key (YAFFA 4.0 and later, `APP_KEY` left empty in `.env`), the key lives in the `yaffa_storage` volume (`storage/app/.app_key`). Restoring the database without the matching storage backup leaves YAFFA unable to read encrypted data, such as two-factor authentication secrets.
+:::
+
 ## Scenario 1: YAFFA Still Running - Restore to New Volumes
 
 If YAFFA is still running and you want to restore to new volumes without affecting the current installation, you can create new volumes and restore to them. This allows you to compare data or keep the current version as a fallback.

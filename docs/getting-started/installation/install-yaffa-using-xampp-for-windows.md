@@ -90,6 +90,13 @@ As any Laravel application, YAFFA needs to be configured to work with your envir
 * Open the .env file with a text editor of your choice, and make the following settings as a minimum:
     * Set the database connection parameters according to the values you have used to create the MySQL user and database. Use the `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` settings accordingly.
     * Review the APP_URL, if you would like to use something else than `http://yaffa.test` to access YAFFA from your browser.
+    * The sample .env file is prepared for the Docker setup, where Redis stores the cache, the sessions, and the job queue. Redis is optional, and you don't need it with XAMPP. Change these three settings to use the file system and the database instead. See [advanced configuration](../advanced-settings/configuration.md#cache-queue-and-session-drivers) for details.
+
+        ```env
+        CACHE_STORE=file
+        QUEUE_CONNECTION=database
+        SESSION_DRIVER=file
+        ```
 
 For a basic setup, you can leave the other settings as they are. You can always come back and adjust them later. For a comprehensive list of settings, refer to the comments and descriptions in the .env.example file, which was added to the installation folder. Some of these are also covered in the [Advanced settings](../advanced-settings/index.md) guide.
 

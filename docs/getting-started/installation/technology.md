@@ -39,6 +39,7 @@ In order to run YAFFA, you need to have the following software installed:
 * MySQL 8.0 or later
     * Alternatively, you can use MariaDB 10.5 or later, but this engine is not thoroughly tested
 * The following PHP extensions need to be installed and enabled, as they are required by Laravel:
+    * BCMath PHP Extension (required since YAFFA 4.0, for exact decimal arithmetic)
     * Ctype PHP Extension
     * cURL PHP Extension
     * DOM PHP Extension
@@ -55,6 +56,7 @@ In order to run YAFFA, you need to have the following software installed:
 * Composer
 * NPM (Node Package Manager) and Node.js to build the frontend assets
 * Cron job support
+* Redis is optional. The Docker setup uses it for the cache, the sessions, and the job queue, but you can use the file system and the database instead, see the [advanced configuration](../advanced-settings/configuration.md#cache-queue-and-session-drivers)
 * Tool to run Laravel's queue worker, such as Supervisor
 
 As mentioned before, you can use Docker to run YAFFA without having to install all the dependencies on your host machine. The Docker-based approach will take care of installing the necessary server environment within containers. For step by step instructions on how to install YAFFA using Docker, see the [Install YAFFA using Docker for Windows](./install-yaffa-using-docker-for-windows.md) guide.

@@ -8,7 +8,8 @@ YAFFA optionally sends emails to users for various reasons. The following emails
 * email verification during registration,
 * password reset,
 * confirm processing of a [receipt received via email](process-receipts-with-ai.md),
-* notify the admin about user activity.
+* notify the admin about user activity,
+* remind users about old, not yet finalized [AI documents](process-receipts-with-ai.md#document-retention), if they turned on the retention setting.
 
 As all the above features are optional, it's up to you if you want to enable them, and if as a consequence, you want to send emails.
 
