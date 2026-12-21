@@ -52,5 +52,12 @@
   },
   "engines": {
     "node": ">=18.0"
+  },
+  "overrides": {
+    "tinypool": "^2.2.0",
+    "serialize-javascript": "^7.1.4",
+    "sockjs": {
+      "uuid": "^14.0.0"
+    }
   }
 }
