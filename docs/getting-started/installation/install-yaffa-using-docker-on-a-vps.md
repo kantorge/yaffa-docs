@@ -59,7 +59,7 @@ import VmCreatedAndRunning from '/img/docker-vps-installation/6-gcp-vm-created-a
         * <img src={VmOsAndStorageSettings} alt="Screenshot of the OS and disk settings of the VM to be created" className="zoomable img-12 img-float-right" /> **Boot disk:** Select the OS image you want. The tutorial uses Ubuntu 22.04 LTS for x86/64 architecture. You can use any other OS, but the steps may vary.
 
     * **Networking**
-        * **Network tags:** Add the network tag your created in the previous step, e.g `yaffa-vm`. This is necessary for the firewall rule to work.
+        * **Network tags:** Add the network tag you created in the previous step, e.g `yaffa-vm`. This is necessary for the firewall rule to work.
 
     You can leave the rest of the settings as default. Push the "Create" button to create the VM instance. In a few minutes, the VM will be ready and running. You should see the green checkmark next to the VM name. Make note of the external IP address of the VM for the next steps.
 
@@ -74,7 +74,7 @@ YAFFA can be accessed using the IP address of the VM, but it is more convenient 
 
     1. <img src={NoipEmptyDashboard} alt="Screenshot of the empty dashboard of noip.com" className="zoomable img-12 img-float-right" /> After registering and logging in to [noip.com](https://noip.com), you can create a new hostname. You can use the free tier of the service, but you need to confirm the hostname every 30 days. Click the "Add hostname" link to get started.
 
-    2. <img src={NoipHostnameSettings} alt="Screenshot of the empty dashboard of noip.com" className="zoomable img-12 img-float-right" /> Select a hostname and a domain from the provided list. Add the external IP address of the VM in the "IPv4 address" field. You can leave the rest of the settings as default. Click the "Create Hostname" button to create the hostname.
+    2. <img src={NoipHostnameSettings} alt="Screenshot of the hostname settings on noip.com" className="zoomable img-12 img-float-right" /> Select a hostname and a domain from the provided list. Add the external IP address of the VM in the "IPv4 address" field. You can leave the rest of the settings as default. Click the "Create Hostname" button to create the hostname.
 
 ## 3. Download and configure YAFFA
 
@@ -122,7 +122,7 @@ This guide uses the optional Caddy service from the Docker Compose setup, which 
 
 ### 3.3. Configure YAFFA
 
-As any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings.
+Like any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings.
 
 * To do this, open the `.env` file in your text editor, e.g.
 
@@ -216,7 +216,7 @@ import YaffaRunningInBrowser from '/img/docker-vps-installation/11-yaffa-login.p
 
 :::caution Keep the `yaffa_storage` named volume
 
-YAFFA keeps its logs, cache, sessions, and (in the future) uploaded files under `/var/www/html/storage` inside the container. The provided `docker-compose.yml` mounts this path as a **named volume** (`yaffa_storage`), which Docker automatically populates from the image — including the required subdirectories and their permissions — on the first run.
+YAFFA keeps its logs, cache, sessions, and (in the future) uploaded files under `/var/www/html/storage` inside the container. The provided `docker-compose.yml` mounts this path as a **named volume** (`yaffa_storage`), which Docker automatically populates from the image on the first run, including the required subdirectories and their permissions.
 
 Do **not** replace this named volume with a host bind mount (for example `./storage:/var/www/html/storage`) unless you are prepared to manage it yourself. An empty host directory shadows the `storage/framework/{sessions,cache,views}` and `storage/logs` folders that ship inside the image, which leads to errors such as *"There is no existing directory at /var/www/html/storage/logs"* or *"Failed to open stream: No such file or directory"*. If you must use a bind mount, create those subdirectories and set the correct ownership before starting the containers.
 
@@ -233,7 +233,7 @@ You now have a working instance of YAFFA, which stores its data in a MySQL datab
 * **To restore from a backup**, please refer to the [Restore YAFFA from Docker Volume Backups](../../other-resources/restore-docker-volumes.md) guide.
 * If you want to keep your data private, you need to secure access to the Docker volumes.
 
-For a production-ready VPS instance, regular automated backups are essential to protect your financial data and ensure business continuity.
+For a production-ready VPS instance, set up regular automated backups to protect your financial data.
 
 Also, the various security settings of the VM, the Docker containers, and the YAFFA application are not fully covered in this guide. Make sure to take further steps to secure your environment if you plan to use it in production.
 :::

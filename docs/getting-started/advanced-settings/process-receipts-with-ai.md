@@ -40,7 +40,7 @@ AI_DOCUMENT_ALLOWED_TYPES=pdf,jpg,jpeg,png,txt
 
 ## Images and scanned documents
 
-Text-based PDFs, plain text files, and emails are read directly. To process images, YAFFA needs a way to read the text of them: either the Tesseract OCR engine, or a vision-capable AI model of your provider. If neither is available, processing of the document fails, and you are notified.
+Text-based PDFs, plain text files, and emails are read directly. To process images, YAFFA needs a way to read their text: either the Tesseract OCR engine, or a vision-capable AI model of your provider. If neither is available, processing of the document fails, and you are notified.
 
 Tesseract is optional. You can either install it on the server (binary mode), or, in the Docker setup, use the Tesseract service from the Docker Compose file (HTTP mode: uncomment the `tesseract` service and the related `depends_on` lines in the file).
 
@@ -57,7 +57,7 @@ TESSERACT_HTTP_TIMEOUT=30
 
 ## Receive receipts in email
 
-This guide below is an example of how to set this up with SendGrid. You can use any other supported email provider, but the setup might differ slightly.
+The steps below show how to set this up with SendGrid. You can use any other supported email provider, but the setup might differ slightly.
 
 1. Register an account with SendGrid. You can use the free tier for testing.
 2. Set up an MX record for your domain to point to SendGrid. This is necessary for receiving emails. See [SendGrid's guide on setting up an MX record](https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook#set-up-an-mx-record) for the detailed steps.

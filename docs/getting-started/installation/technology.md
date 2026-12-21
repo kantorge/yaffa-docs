@@ -11,7 +11,7 @@ YAFFA is a web application built with PHP, using Laravel framework. It uses a My
 The application is designed to be self-hosted, meaning that you can install it on your own computer or server, and have full control over your data.
 
 This also means that in order to run YAFFA, you either need to have a web server with PHP and MySQL installed, or you need to have this environment set up on your local computer.
-Some of the features, like receiving and processing email receipts with AI, require the ability to receive emails by the application, which can be better achived on a server than on a local machine.
+Some of the features, like receiving and processing email receipts with AI, require the ability to receive emails by the application, which is easier to achieve on a server than on a local machine.
 
 ## Possible environments to run YAFFA
 

@@ -29,7 +29,7 @@ Read about using the feature in the Investments section.
 
 ## Web scraping
 
-Web scraping is a technique to extract data from websites. YAFFA is capable of opening a website and to look for some predefined elements to extract the data. This feature is useful if your investment provider does not host an API to access such data. This feature does not require credentials or additional configuration on the application level, besides setting up [cron jobs](cron-jobs.md).
+Web scraping is a technique to extract data from websites. YAFFA can open a website and look for some predefined elements to extract the data. This feature is useful if your investment provider does not host an API to access such data. This feature does not require credentials or additional configuration on the application level, besides setting up [cron jobs](cron-jobs.md).
 
 :::note Since YAFFA 4.0
 

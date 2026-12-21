@@ -16,7 +16,7 @@ The base currency is by default the first currency you create, but you can chang
 
 :::warning
 
-It's recommended to set the base currency at the beginning of your financial tracking journey, and not to change it later. Changing the base currency later will **not** lead to inconsistencies in your data, but you might need to manually refresh your historical currency rates, as it is tracked for each currency only against the base currency by default.
+It's recommended to set the base currency when you start tracking, and not to change it later. Changing the base currency later will **not** lead to inconsistencies in your data, but you might need to manually refresh your historical currency rates, as rates are tracked for each currency only against the base currency by default.
 
 :::
 

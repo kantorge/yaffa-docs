@@ -9,12 +9,12 @@ description: Learn how to set up cron jobs in YAFFA personal finance application
 
 One of the advanced, but still essential, settings for YAFFA is the configuration of cron jobs. Cron jobs are scheduled tasks that run at specific intervals. YAFFA uses cron jobs to perform various tasks, such as
 * [updating exchange rates](update-exchange-rates.md),
-* [download investment prices](download-investment-prices.md),
-* cache certain values to speed up the application,
-* automatically record recurring transactions,
-* keep the active state of schedules and budgets up to date (daily),
-* delete old, finalized AI documents, if a user turned on the [retention setting](process-receipts-with-ai.md#document-retention) (daily, at 03:30),
-* remove expired [API tokens](api-access.md) (daily).
+* [downloading investment prices](download-investment-prices.md),
+* caching certain values to speed up the application,
+* automatically recording recurring transactions,
+* keeping the active state of schedules and budgets up to date (daily),
+* deleting old, finalized AI documents, if a user turned on the [retention setting](process-receipts-with-ai.md#document-retention) (daily, at 03:30),
+* removing expired [API tokens](api-access.md) (daily).
 
 Setting up cron jobs depends on your server environment. The generic guideline is available in the [Laravel task scheduling documentation](https://laravel.com/docs/13.x/scheduling#running-the-scheduler).
 

@@ -139,7 +139,7 @@ Edit the Nginx configuration file to serve YAFFA:
 sudo nano /etc/nginx/sites-available/yaffa
 ```
 
-Add the following configuration to the file. Adjust the `server_name` and `root` directives to match your setup, if needed. In this given example, we are using `yaffa.local` as the server name (for example, if you set the hostname of your Raspberry Pi to `yaffa` using `raspi-config`) and `/var/www/yaffa` as the root directory.
+Add the following configuration to the file. Adjust the `server_name` and `root` directives to match your setup, if needed. In this example, we are using `yaffa.local` as the server name (for example, if you set the hostname of your Raspberry Pi to `yaffa` using `raspi-config`) and `/var/www/yaffa` as the root directory.
 
 ```nginx
 server {

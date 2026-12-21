@@ -8,7 +8,7 @@ This guide will help you install a basic working instance of YAFFA on your Windo
 
 Docker is a platform for developing, shipping, and running applications in containers. At this point, we assume that you have already installed Docker and Docker Compose on your computer. This guide uses Windows and Windows Subsystem for Linux (WSL) 2 to run Docker containers.
 
-This Docker-based approach will take of installing the necessary server environment within containers. If needed, you can read about the environment requirements in the [Technology stack](./technology.md) guide.
+This Docker-based approach takes care of installing the necessary server environment within containers. If needed, you can read about the environment requirements in the [Technology stack](./technology.md) guide.
 
 :::tip
 
@@ -57,7 +57,7 @@ curl -o .env https://raw.githubusercontent.com/kantorge/yaffa/refs/heads/main/.e
 
 ## 4. Configure YAFFA
 
-As any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings.
+Like any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings.
 
 * To do this, open the `.env` file in your text editor, e.g.
 
@@ -104,7 +104,7 @@ During the launch of the containers, Docker will also take care of migrating the
 
 :::caution Keep the `yaffa_storage` named volume
 
-YAFFA keeps its logs, cache, sessions, and (in the future) uploaded files under `/var/www/html/storage` inside the container. The provided `docker-compose.yml` mounts this path as a **named volume** (`yaffa_storage`), which Docker automatically populates from the image — including the required subdirectories and their permissions — on the first run.
+YAFFA keeps its logs, cache, sessions, and (in the future) uploaded files under `/var/www/html/storage` inside the container. The provided `docker-compose.yml` mounts this path as a **named volume** (`yaffa_storage`), which Docker automatically populates from the image on the first run, including the required subdirectories and their permissions.
 
 Do **not** replace this named volume with a host bind mount (for example `./storage:/var/www/html/storage`) unless you are prepared to manage it yourself. An empty host directory shadows the `storage/framework/{sessions,cache,views}` and `storage/logs` folders that ship inside the image, which leads to errors such as *"There is no existing directory at /var/www/html/storage/logs"* or *"Failed to open stream: No such file or directory"*. If you must use a bind mount, create those subdirectories and set the correct ownership before starting the containers.
 

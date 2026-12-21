@@ -7,9 +7,9 @@ description: Learn how to restore your YAFFA data from Docker volume backups, en
 
 # Restore YAFFA from Docker Volume Backups
 
-After creating backups of your YAFFA Docker volumes (as described in [Backup YAFFA Docker Volumes](./backup-docker-volumes.md)), you may need to restore your data if something goes wrong. This guide will help you restore your YAFFA instance from previously created backups.
+After creating backups of your YAFFA Docker volumes (as described in [Backup YAFFA Docker Volumes](./backup-docker-volumes.md)), you may need to restore your data if something goes wrong. This guide shows how to restore your YAFFA instance from previously created backups.
 
-Restoration is critical for recovering from data loss, hardware failures, or accidental deletions. Having a tested restore procedure is part of maintaining a production-ready YAFFA instance.
+Test the procedure before you need it, so you can rely on it after data loss, a hardware failure, or an accidental deletion.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ Before proceeding with the restore process, ensure you have:
 When restoring a backup, you are replacing the current contents of your Docker volumes with the backup data. This means:
 - Any data created after the backup was taken will be lost
 - The existing volumes will be overwritten completely
-- There is no automatic rollback - the operation cannot be undone
+- There is no automatic rollback: the operation cannot be undone
 
 **Always ensure you have a current backup before starting restoration!**
 :::
@@ -153,7 +153,7 @@ docker volume create yaffa_db
 docker volume create yaffa_storage
 ```
 
-If you kept the old volumes, skip this step - you will overwrite them.
+If you kept the old volumes, skip this step: you will overwrite them.
 
 ### 2.5 Extract Database Backup
 
@@ -385,7 +385,7 @@ If the backup file cannot be found:
 
 If the database container fails to start after restore:
 - Check the logs: `docker-compose logs db`
-- The backup might be corrupted - try restoring a different backup
+- The backup might be corrupted. Try restoring a different backup
 - Ensure the disk has enough space: `df -h`
 
 ### YAFFA Shows No Data After Restore
@@ -416,6 +416,6 @@ You now know how to restore your YAFFA data from Docker volume backups:
 3. **Scenario 3:** Database-only restore from SQL dumps
 4. **Scenario 4:** Restore from cloud-stored backups
 
-The restoration process is straightforward once you understand the steps. Regular testing of your restore procedure ensures you can recover quickly if disaster strikes.
+Test your restore procedure regularly, so you can recover quickly when you need to.
 
 For detailed backup procedures, see [Backup YAFFA Docker Volumes](./backup-docker-volumes.md).

@@ -23,7 +23,7 @@ From a generic perspective, you can read more about <a href={globalData.featureU
 
 ## View and manage account groups
 
-Similary to other assets, **account groups** can be accessed from the **Assets** menu in the left sidebar. The **Account Groups** page displays a list of all account groups you have already created. This page can be used to add new account groups, edit existing ones, or delete account groups that are no longer needed.
+Similarly to other assets, **account groups** can be accessed from the **Assets** menu in the left sidebar. The **Account Groups** page displays a list of all account groups you have already created. This page can be used to add new account groups, edit existing ones, or delete account groups that are no longer needed.
 
 :::note
 
@@ -41,7 +41,7 @@ To add a new account group, click the **New account group** button in the Action
 
 ![Screenshot of the 'Add account group' form](/img/accountgroups-add.png)
 
-At the moment, the only available field is the **Name** field, which is required. Enter a name for the new account group and click the **Save** button to create it. No other properties are required and used by this feature.
+At the moment, the only available field is the **Name** field, which is required. Enter a name for the new account group and click the **Save** button to create it. The feature uses no other properties.
 
 :::note
 

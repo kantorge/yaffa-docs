@@ -7,18 +7,17 @@ description: Learn how to create reliable backups of your YAFFA Docker volumes t
 
 # Backup YAFFA Docker Volumes
 
-When running YAFFA in Docker, your data is stored in two Docker volumes: `yaffa_db` (MySQL database) and `yaffa_storage` (uploaded files and application storage). These volumes are persistent and will survive container restarts, but they can be lost if deleted accidentally or if your system fails. Creating regular backups of these volumes is essential for maintaining a reliable, production-ready YAFFA instance.
+When running YAFFA in Docker, your data is stored in two Docker volumes: `yaffa_db` (MySQL database) and `yaffa_storage` (uploaded files and application storage). These volumes are persistent and will survive container restarts, but they can be lost if deleted accidentally or if your system fails. Regular backups protect you against both.
 
-This guide will help you create backups of your Docker volumes in a simple, step-by-step manner. It is assumed you have basic familiarity with Docker and command-line operations and you haven't made significant customizations to your YAFFA instance.
+This guide walks you through backing up your Docker volumes step by step. It assumes basic familiarity with Docker and the command line, and a YAFFA instance without significant customizations.
 
 ## Why Backup Your Docker Volumes?
 
-Docker volumes are the lifeline of your data. Without backups, you risk losing:
+Without backups, you risk losing:
 - Your financial data (transactions, accounts, categories, etc.)
 - Your uploaded documents and receipts
 - Any customizations or configurations you've made
 
-A production-ready YAFFA instance requires regular backups to ensure business continuity and data protection.
 
 ## Prerequisites
 
@@ -37,12 +36,11 @@ There are several approaches to backing up Docker volumes, each with its own adv
 3. **Cloud Backups** - Automatically back up to cloud storage services
 4. **Database-Only Backups** - Back up just the MySQL database (lighter weight)
 
-For beginners, we recommend starting with **Full Volume Backup** as it is the most straightforward and provides complete data protection.
+For beginners, we recommend starting with **Full Volume Backup** because it is the simplest and covers all of your data.
 
 ## Method 1: Full Volume Backup Using Docker
 
-This method backs up your entire YAFFA Docker volumes as compressed archive files. This is the recommended approach for most self-hosted instances.
-This will backup both the database and storage volumes, ensuring you have a complete snapshot of your YAFFA data.
+This method saves both YAFFA Docker volumes, the database and the storage, as compressed archive files, so you have a complete snapshot of your YAFFA data. It is the recommended approach for most self-hosted instances.
 
 ### 1.1 Create a Backup Directory
 
@@ -150,7 +148,7 @@ gzip ~/yaffa-backups/yaffa_db_dump_*.sql
 
 ## Method 3: Automated Backups Using a Script
 
-For production-ready setups, automating backups is highly recommended. You can create a simple bash script that runs backups on a schedule.
+We recommend automating backups for any instance you rely on. A simple bash script can run them on a schedule.
 
 ### 3.1 Create a Backup Script
 
@@ -342,4 +340,4 @@ You now have multiple methods to back up your YAFFA Docker volumes:
 3. **Automated Backups** - Scheduled backups using scripts and cron/Task Scheduler
 4. **PowerShell Backups** - Windows-specific backup approach
 
-Choose the method that best fits your needs and system. For most users, the automated full volume backup approach (Method 3 or 4) is ideal for maintaining a production-ready YAFFA instance.
+For most users, an automated full volume backup (Method 3 or 4) is the best choice.

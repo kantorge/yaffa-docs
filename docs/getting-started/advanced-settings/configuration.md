@@ -12,7 +12,7 @@ The settings of YAFFA are stored in a `.env` file. This file is not part of the 
 
 ### User limit
 
-You can decide if you want to limit the number of users that can register in your YAFFA instance. This is a smaller extra security measure to prevent unauthorized useage of your environment, if it is accessible from the internet or for any other users locally.
+You can decide if you want to limit the number of users that can register in your YAFFA instance. This is a small extra security measure to prevent unauthorized usage of your environment, if it is accessible from the internet or for any other users locally.
 
 ```env
 # The maximum number of users that can be registered in the system.
@@ -49,7 +49,7 @@ APP_URL=http://localhost
 
 ### Trusted proxies
 
-If YAFFA runs behind a reverse proxy (a load balancer, Nginx Proxy Manager, Traefik, nginx, Apache, etc.), it needs to know which proxy IPs it can trust to determine the client's real IP address. This is also a prerequisite for YAFFA to trust the proxy's `X-Forwarded-Proto` header and generate correct `https://` URLs - without it, you may see mixed-content errors even though `APP_URL` is set to `https://`.
+If YAFFA runs behind a reverse proxy (a load balancer, Nginx Proxy Manager, Traefik, nginx, Apache, etc.), it needs to know which proxy IPs it can trust to determine the client's real IP address. This is also a prerequisite for YAFFA to trust the proxy's `X-Forwarded-Proto` header and generate correct `https://` URLs. Without it, you may see mixed-content errors even though `APP_URL` is set to `https://`.
 
 ```env
 # A comma-separated list of trusted proxy IPs/CIDR ranges, or * to trust any proxy.

@@ -24,7 +24,7 @@ const FeatureList = [
     icon: ['fas', 'play'],
     description: (
       <>
-        Get a step by step guide to make your first steps on your financial journey with YAFFA
+        A step-by-step guide to your first steps with YAFFA
       </>
     ),
   },
@@ -33,7 +33,7 @@ const FeatureList = [
     icon: ['fas', 'book'],
     description: (
       <>
-        Get to know the details and learn all the best practices to easily manage your finances
+        Detailed guides and good practices for managing your finances with YAFFA
       </>
     ),
   },

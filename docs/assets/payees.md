@@ -31,7 +31,7 @@ From a generic perspective, you can read more about <a href={globalData.featureU
 
 A payee cannot be deleted if it has any transactions associated with it. If you absolutely need to delete a payee, you must first delete all transactions associated with it.
 
-It's more common, that you don't need to have visibility to an abandoned payee, like a store that you no longer visit, so you can simply mark it as inactive. To do this, either edit the payee and uncheck the **Active** checkbox, or click the icon of the given payee in the **Active column** in the list of payees.
+More often, you just want to hide an abandoned payee, like a store that you no longer visit. In that case, mark it as inactive. To do this, either edit the payee and uncheck the **Active** checkbox, or click the icon of the given payee in the **Active column** in the list of payees.
 
 :::
 
@@ -42,7 +42,7 @@ To add a new payee, click the **New payee** button in the Actions toolbar. This 
 ![Screenshot of the 'Add payee' form](/img/payees-add.png)
 
 The following fields are available when creating a new payee:
-* **Name** - The name of the payee. This field is required and must be unique among you payees. You'll use this name to identify the payee in various features.
+* **Name** - The name of the payee. This field is required and must be unique among your payees. You'll use this name to identify the payee in various features.
 * **Active** - Whether the payee is active or not. If you uncheck this checkbox, the payee will be marked as inactive and will not be visible in the list of payees, e.g. when you record transactions. This is useful for payees that you no longer interact with, but you don't want to delete them.
 * **Default category** - The default category of income or spending to assign to transactions with this payee for the entire amount, or the remaining amount you don't distribute manually among other categories. This field is optional, and you can select an existing category from the dropdown. It's useful for speeding up the transaction recording process.
     * See the Categories feature for more information on categories.
@@ -50,7 +50,7 @@ The following fields are available when creating a new payee:
 * **Import alias** - This is an optional field that can be used to provide alternative names for the payee. It is used by the AI receipt processing to help identify the payee to which a transaction belongs with more flexibility.
 * **Preferred categories** - This feature is not yet available, but it will allow you to specify a list of preferred categories for transactions with this payee. This will be useful for speeding up the transaction recording process even more.
 * **Excluded categories** - You can select one or more categories that you don't want to assign to transactions with this payee. This will be useful for speeding up the transaction recording process.
-    * Let's say, you have *Heating* and *Health care* categories amongst many others, and you don't want to assign the *Health care* category to transactions with the *Doctor* payee. You can select the *Heating* category in the **Excluded categories** field for the *Doctor* payee, and the *Heating* category will not be available for selection when recording transactions with the *Doctor* payee, to make your selection more focused.
+    * Let's say, you have *Heating* and *Health care* categories amongst many others, and you don't want to assign the *Heating* category to transactions with the *Doctor* payee. You can select the *Heating* category in the **Excluded categories** field for the *Doctor* payee, and the *Heating* category will not be available for selection when recording transactions with the *Doctor* payee, to make your selection more focused.
 
 ## Further notes on the Default category property
 * If you are not sure about the default category for a payee, you can leave this field empty, and make a selection later.

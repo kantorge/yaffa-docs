@@ -7,7 +7,7 @@ description: Learn about the advanced settings and features of YAFFA personal fi
 
 # Advanced settings
 
-Besides the basic installation steps to get YAFFA up and running, there are some advanced settings that you can configure to better suit your needs. The following sections will guide you through some of the most important settings that you can adjust in the `.env` file, and some additional settings you can make the most out of using YAFFA.
+Besides the basic installation steps to get YAFFA up and running, there are some advanced settings that you can configure to better suit your needs. The following sections will guide you through some of the most important settings that you can adjust in the `.env` file, and some additional settings that help you get more out of YAFFA.
 <br />
 
 import DocCardList from '@theme/DocCardList';

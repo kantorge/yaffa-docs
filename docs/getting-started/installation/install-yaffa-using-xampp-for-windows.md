@@ -31,9 +31,9 @@ import XamppInstallationOnline from '/img/xampp-installation-online.png';
 
 This will start the Apache web server and MySQL database server, which are required to run YAFFA. It will allow you to execute the tasks needed to install YAFFA, and later to access the application from your browser.
 
-## 2. Prepare Your Database:
+## 2. Prepare your database
 
-YAFFA stores its data in a MySQL database. This includes varius assets like accounts, payees, categories, and also the transactions you record. You need to create a new database and a user with the necessary permissions to access it.
+YAFFA stores its data in a MySQL database. This includes various assets like accounts, payees, categories, and also the transactions you record. You need to create a new database and a user with the necessary permissions to access it.
 
 * Open PhpMyAdmin, which comes bundled with your XAMPP installation. This should be available at [http://localhost/phpmyadmin](http://localhost/phpmyadmin)
 * Create a new user and a database for YAFFA, noting the username, password, and database name for the upcoming configuration.
@@ -73,7 +73,7 @@ As a next step, you need to download the files of YAFFA. For this, we will use C
 
 ## 4. Configure YAFFA
 
-As any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings.
+Like any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings.
 
 * The settings of YAFFA will be stored in a .env file. While still in your YAFFA folder and your command prompt, make a copy of the sample .env file.
 
@@ -89,7 +89,7 @@ As any Laravel application, YAFFA needs to be configured to work with your envir
 
 * Open the .env file with a text editor of your choice, and make the following settings as a minimum:
     * Set the database connection parameters according to the values you have used to create the MySQL user and database. Use the `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` settings accordingly.
-    * Review the APP_URL, if you would like to use something else than `http://yaffa.test` to access YAFFA from your browser.
+    * Review the APP_URL, if you would like to use something other than `http://yaffa.test` to access YAFFA from your browser.
     * The sample .env file is prepared for the Docker setup, where Redis stores the cache, the sessions, and the job queue. Redis is optional, and you don't need it with XAMPP. Change these three settings to use the file system and the database instead. See [advanced configuration](../advanced-settings/configuration.md#cache-queue-and-session-drivers) for details.
 
         ```env
@@ -98,11 +98,11 @@ As any Laravel application, YAFFA needs to be configured to work with your envir
         SESSION_DRIVER=file
         ```
 
-For a basic setup, you can leave the other settings as they are. You can always come back and adjust them later. For a comprehensive list of settings, refer to the comments and descriptions in the .env.example file, which was added to the installation folder. Some of these are also covered in the [Advanced settings](../advanced-settings/index.md) guide.
+For a basic setup, you can leave the other settings as they are. You can always come back and adjust them later. For the full list of settings, refer to the comments and descriptions in the .env.example file, which was added to the installation folder. Some of these are also covered in the [Advanced settings](../advanced-settings/index.md) guide.
 
 ## 5. Set the selected host by editing the hosts file
 
-You need the change some system settings so that your computer knows where to find YAFFA when you type the URL in your browser.
+You need to change some system settings so that your computer knows where to find YAFFA when you type the URL in your browser.
 
 * Open the hosts file with any text editor as an administrator (usually located at C:/Windows/System32/drivers/etc/hosts). Add the following line:
 
@@ -134,9 +134,9 @@ Next, you need to configure Apache to serve YAFFA from the correct folder.
 
 ## 7. Build the YAFFA database
 
-In an earlier step you created a database and a user for YAFFA. Now it's time to create the tables and relationships that YAFFA needs to function. Fortunately, Laravel provides a convenient way to do this.
+In an earlier step you created a database and a user for YAFFA. Now it's time to create the tables and relationships that YAFFA needs to function. Laravel has a command for this.
 
-* In the command prompt, from the directory where YAFFA is installed, run the following command to create all the database tables, that are used by YAFFA.
+* In the command prompt, from the directory where YAFFA is installed, run the following command to create all the database tables YAFFA uses.
 
     ```mdx
     php artisan migrate
@@ -150,7 +150,7 @@ In an earlier step you created a database and a user for YAFFA. Now it's time to
 
 :::
 
-Enjoy managing your finances with ease! If you encounter any issues, refer to our documentation or reach out to us for assistance.
+If you run into any issues, check the rest of the documentation or reach out to us for assistance.
 
 For instructions on the first steps to start using YAFFA, please visit the guide on the [registration](../registration.md).
 
@@ -181,7 +181,7 @@ On Windows with XAMPP, the equivalent is achieved using the built-in **Windows T
 * In the Task Scheduler window, click on **"Create Basic Task"** in the right sidebar
 * A dialog box will appear. Enter:
     * **Name:** YAFFA Scheduler (or any name you prefer)
-    * **Description:** (Optional) Runs the Laravel schedule:run command for YAFFA tasks (optional, but recommended for clarity)
+    * **Description:** (Optional) Runs the Laravel schedule:run command for YAFFA tasks
     * Click **Next**
 
 #### Step 3: Set the task trigger

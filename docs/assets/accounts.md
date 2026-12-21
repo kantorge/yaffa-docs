@@ -10,7 +10,7 @@ import globalData from '@site/src/globalData';
 
 **Accounts** are one of the fundamental building blocks of YAFFA, which will be used in various features, especially during recording financial transactions.
 A financial transaction is always associated with an account, which represents the source or destination of the money involved in the transaction.
-An account is most often as a bank account, a credit card, your wallet, or an investment account.
+An account is most often a bank account, a credit card, your wallet, or an investment account.
 
 import StandardTransactionForm from '/img/transaction-form-standard-withdrawal-full-empty.png';
 
@@ -36,7 +36,7 @@ import AccountsList from '/img/accounts-list.png';
 
 An account cannot be deleted if it has any transactions associated with it. If you absolutely need to delete an account, you must first delete all transactions associated with it.
 
-It's more common, that you don't need to have visibility to an abandoned account, like a closed bank account, so you can simply mark it as inactive. To do this, either edit the account and uncheck the **Active** checkbox, or click the icon of the given account in the **Active column** in the list of account.
+More often, you just want to hide an abandoned account, like a closed bank account. In that case, mark it as inactive. To do this, either edit the account and uncheck the **Active** checkbox, or click the icon of the given account in the **Active column** in the list of accounts.
 
 :::
 

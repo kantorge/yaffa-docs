@@ -100,7 +100,7 @@ import Step5ComposerPackagesInstalled from '/img/raspberry-pi-yaffa/5-composer-p
 
 ## 4. Configure YAFFA
 
-As any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings. This guide covers the base configuration, but you can find more advanced settings in the `.env` file. Some of these are also covered in the [Advanced settings](../advanced-settings/index.md) guide.
+Like any Laravel application, YAFFA needs to be configured to work with your environment. This includes setting up the database connection, application key, and other settings. This guide covers the base configuration, but you can find more advanced settings in the `.env` file. Some of these are also covered in the [Advanced settings](../advanced-settings/index.md) guide.
 
 - The settings of YAFFA will be stored in a `.env` file. While still in your YAFFA folder and your terminal, make a copy of the sample `.env` file:
 
@@ -125,7 +125,7 @@ nano .env
 ```
 
 - Set the database connection parameters according to the values you have used to create the MySQL user and database. Use the `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` settings accordingly.
-- Review the APP_URL, if you would like to use something else than the IP address of the Raspberry Pi to access YAFFA from your browser.
+- Review the APP_URL, if you would like to use something other than the IP address of the Raspberry Pi to access YAFFA from your browser.
 - The sample `.env` file is prepared for the Docker setup, where Redis stores the cache, the sessions, and the job queue. Redis is optional, and you don't need it on a Raspberry Pi. Change these three settings to use the file system and the database instead (see [advanced configuration](../advanced-settings/configuration.md#cache-queue-and-session-drivers) for details):
 
 ```env
@@ -140,7 +140,7 @@ import Step7EnvFileUpdated from '/img/raspberry-pi-yaffa/7-env-file-updated.png'
 
 ## 5. Build the database
 
-In an earlier step you created a database and a user for YAFFA. Now it's time to create the tables and relationships that YAFFA needs to function. Fortunately, Laravel provides a convenient way to do this. In the command prompt, from the directory where YAFFA is installed, run the following command to create all the database tables, that are used by YAFFA.
+In an earlier step you created a database and a user for YAFFA. Now it's time to create the tables and relationships that YAFFA needs to function. Laravel has a command for this. In the command prompt, from the directory where YAFFA is installed, run the following command to create all the database tables YAFFA uses.
 
 ```bash
 php artisan migrate
@@ -214,7 +214,7 @@ import Step9YaffaLogin from '/img/raspberry-pi-yaffa/9-yaffa-login.png';
 
 <img src={Step9YaffaLogin} alt="Screenshot of the YAFFA login screen" className="zoomable img-50" />
 
-Enjoy managing your finances with ease! If you encounter any issues, refer to our documentation or reach out to us for assistance.
+If you run into any issues, check the rest of the documentation or reach out to us for assistance.
 
 For instructions on the first steps to start using YAFFA, please visit the guide on the [registration](../registration.md).
 
