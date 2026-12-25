@@ -54,6 +54,7 @@ const config = {
         sitemap: {
           lastmod: 'date',
           priority: 0.5,
+          ignorePatterns: ['/documentation/search/'],
         },
       }),
     ],

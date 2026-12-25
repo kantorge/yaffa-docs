@@ -2,7 +2,7 @@
 title: Running YAFFA Behind a Custom Reverse Proxy
 sidebar_label: Custom reverse proxy & HTTPS
 sidebar_position: 5
-description: Configure YAFFA to work correctly behind your own reverse proxy (Nginx Proxy Manager, Traefik, nginx, Apache, a cloud load balancer, etc.) and avoid mixed-content errors.
+description: Configure YAFFA to work behind your own reverse proxy, such as Nginx Proxy Manager, Traefik, nginx, or Apache, and avoid mixed-content errors.
 ---
 
 # Running YAFFA behind a custom reverse proxy

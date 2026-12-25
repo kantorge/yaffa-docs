@@ -1,5 +1,6 @@
 ---
 sidebar_position: 5
+description: Learn which emails YAFFA personal finance application can send, such as email verification and password reset, and how to configure sending.
 ---
 
 # Send Emails

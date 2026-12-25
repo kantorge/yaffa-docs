@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Install YAFFA Personal Finance App via XAMPP
-description: Learn how to install YAFFA personal finance application on your Windows machine using XAMPP.
+description: Learn how to install YAFFA personal finance application on Windows using XAMPP, from the PHP requirements to a basic working instance.
 sidebar_label: Install YAFFA using XAMPP for Windows
 ---
 

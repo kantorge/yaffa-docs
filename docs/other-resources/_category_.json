@@ -3,6 +3,6 @@
   "position": 4,
   "link": {
     "type": "generated-index",
-    "description": "These topics are not directly related to YAFFA, but they can help you to get started easier."
+    "description": "Extra guides around running YAFFA: backing up and restoring Docker volumes, preparing a Raspberry Pi, and setting up local development."
   }
 }

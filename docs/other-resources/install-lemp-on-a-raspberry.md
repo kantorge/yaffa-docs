@@ -1,7 +1,7 @@
 ---
 title: How to Install the LEMP Stack on a Raspberry Pi
 sidebar_label: Install LEMP on a Raspberry Pi
-description: Learn how to set up a basic LEMP environment on a Raspberry Pi running Raspberry Pi OS, which includes Linux, Nginx, MariaDB (MySQL), and PHP, and the tools needed to install YAFFA.
+description: Set up a LEMP environment (Linux, Nginx, MariaDB, PHP) on a Raspberry Pi running Raspberry Pi OS, with the tools needed to install YAFFA.
 ---
 
 # Install the LEMP Stack on Raspberry Pi

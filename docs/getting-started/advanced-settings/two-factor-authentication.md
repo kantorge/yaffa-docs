@@ -2,7 +2,7 @@
 title: Protect Your Login with Two-Factor Authentication
 sidebar_label: Two-factor authentication
 sidebar_position: 7
-description: Learn how to turn on optional two-factor authentication (TOTP) in YAFFA personal finance application, use recovery codes, and recover access if you lose your device.
+description: Learn how to turn on optional two-factor authentication (TOTP) in YAFFA, use recovery codes, and regain access if you lose your device.
 ---
 
 # Two-factor authentication
