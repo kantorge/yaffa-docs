@@ -4,7 +4,26 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import {execFileSync} from 'node:child_process';
 import {themes as prismThemes} from 'prism-react-renderer';
+
+const git = (...args) =>
+  execFileSync('git', args, {cwd: __dirname, encoding: 'utf8'}).trim();
+
+// First and last commit dates of a doc, for its Article schema. Omitted when
+// git can't tell: no repo, uncommitted file, or a shallow clone, where the
+// oldest fetched commit would pass for the publish date.
+function gitDates(filePath) {
+  try {
+    if (git('rev-parse', '--is-shallow-repository') !== 'false') return {};
+    const dates = git('log', '--follow', '--format=%cI', '--', filePath);
+    if (!dates) return {};
+    const list = dates.split('\n');
+    return {date_published: list[list.length - 1], date_modified: list[0]};
+  } catch {
+    return {};
+  }
+}
 
 const siteOrigin = process.env.NODE_ENV === 'development'
   ? 'http://localhost:3000'
@@ -23,6 +42,13 @@ const config = {
   trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: {
+    parseFrontMatter: async (params) => {
+      const result = await params.defaultParseFrontMatter(params);
+      return {
+        ...result,
+        frontMatter: {...gitDates(params.filePath), ...result.frontMatter},
+      };
+    },
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },
